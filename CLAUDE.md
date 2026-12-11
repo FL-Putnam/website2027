@@ -19,7 +19,7 @@ Marketing site for F.L.Putnam. **Source of truth: `docs/BUILD-SPEC.md`** (read i
 | `npm run build` / `npm start` | Production build / serve |
 | `npm run lint` · `npm run typecheck` · `npm test` | ESLint · tsc · Vitest |
 | `npm run check:contrast` | WCAG contrast check over design-token pairs |
-| `npm run db:generate` · `npm run db:migrate` | Write SQL migration from schema · apply it |
+| `npm run db:generate` · `npm run db:migrate` | Write SQL migration from schema · apply it (Vercel runs it automatically before each build via `vercel-build`) |
 | `npm run ci` | Everything CI runs |
 
 ## Layout
