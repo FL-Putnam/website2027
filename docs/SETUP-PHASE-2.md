@@ -8,7 +8,7 @@ Nothing here should be pasted into chat or committed.
 
 | Item | Where to get it | Notes |
 | --- | --- | --- |
-| Storyblok **personal access token** | app.storyblok.com → My account → Personal access tokens | Gives the CLI Management API access to your spaces. Keep it in your shell or password manager only: never in `.env.local` files that get shared, never in Vercel or GitHub. |
+| Storyblok **personal access token** | app.storyblok.com → My account → Personal access tokens | Scopes: blocks (components) and block folders, datasources, **datasource entries** (read and write each), space (read). Short expiry; delete it afterwards. Storyblok expects it in the `Authorization` header **without** a `Bearer` prefix. Gives the CLI Management API access to your spaces. Keep it in your shell or password manager only: never in `.env.local` files that get shared, never in Vercel or GitHub. |
 | Space ID and region | Storyblok → Settings → Space | Same values as `STORYBLOK_SPACE_ID` / `STORYBLOK_REGION`. |
 
 ## 1. Push the schema
