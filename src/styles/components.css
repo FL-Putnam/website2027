@@ -678,10 +678,10 @@
 
 .audience-card__sketch {
   top: 50% !important;
-  /* White lines on every card color at 40%, drawn 50% larger (cropped by the card). */
+  /* White lines on every card color at 55% opacity, drawn 80% larger (cropped by the card). */
   color: var(--color-white);
-  opacity: 0.4;
-  scale: 1.5;
+  opacity: 0.55;
+  scale: 1.8;
 }
 
 /* Statistics -------------------------------------------------------------- */
