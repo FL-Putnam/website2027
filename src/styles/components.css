@@ -451,15 +451,37 @@
   margin-top: var(--space-4);
 }
 
-/* Split with image: the picture fills its column, bleeding to the right edge on desktop. */
-.hero__visual img {
-  display: block;
+/* Split with image: the picture covers its box (focal point from the asset
+   library) and keeps its proportions; on desktop it runs flush to the hero's
+   top and bottom. */
+.hero__visual--image {
+  position: relative;
+  /* Width fixed to the column, so a taller hero trims the picture evenly
+     instead of widening it past the screen edge. */
   width: 100%;
-  height: auto;
+  aspect-ratio: var(--hero-image-ratio, 3 / 2);
 }
 
 @media (min-width: 960px) {
   .hero__visual { margin-top: 0; }
+
+  /* Split with image: the picture runs flush to the hero's top and bottom edges;
+     the text column keeps the vertical padding. */
+  .hero--split_image .hero__inner {
+    /* minmax(0, …): the picture's proportions mustn't squeeze the text column. */
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    align-items: stretch;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  /* The picture's proportions set the hero's height, so it isn't cropped; it
+     is only trimmed at the sides if the text is taller (narrow desktops). */
+  .hero--split_image .hero__copy {
+    align-self: center;
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
 }
 
 .hero__collage {

@@ -1,9 +1,10 @@
+import type { CSSProperties } from "react";
 import type { BlockContent } from "@storyblok/react";
 import { HERO_LAYOUTS, OVERLAYS, pick } from "@schema/options";
 import RichText from "@/components/ui/RichText";
 import SbImage from "@/components/ui/SbImage";
 import Sketch from "@/components/ui/Sketch";
-import { hasAsset } from "@/lib/storyblok/assets";
+import { assetDimensions, hasAsset } from "@/lib/storyblok/assets";
 import { StoryblokBlock } from "@/lib/storyblok/registry";
 import type { ButtonContent, HeroContent } from "@/lib/storyblok/types";
 import EmptyState from "./EmptyState";
@@ -22,6 +23,8 @@ export default function Hero({ block, editable }: BlokProps<HeroContent>) {
   const buttons = (Array.isArray(block.buttons) ? block.buttons : []) as ButtonContent[];
   const collage = (Array.isArray(block.collage) ? block.collage : []) as BlockContent[];
   const video = !split && hasAsset(block.video) ? block.video : null;
+  const dims = hasAsset(block.image) ? assetDimensions(block.image.filename) : null;
+  const imageRatio = dims ? `${dims.width} / ${dims.height}` : null;
 
   const copy = (
     <div className="hero__copy">
@@ -65,9 +68,12 @@ export default function Hero({ block, editable }: BlokProps<HeroContent>) {
       <div className="container hero__inner">
         {copy}
         {layout === "split_image" && (
-          <div className="hero__visual">
+          <div
+            className="hero__visual hero__visual--image"
+            style={imageRatio ? ({ "--hero-image-ratio": imageRatio } as CSSProperties) : undefined}
+          >
             {hasAsset(block.image) ? (
-              <SbImage asset={block.image} priority sizes="(min-width: 960px) 55vw, 100vw" />
+              <SbImage asset={block.image} fill priority sizes="(min-width: 960px) 55vw, 100vw" />
             ) : (
               <EmptyState label="Add an image (Image and sketch tab)" />
             )}
