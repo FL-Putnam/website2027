@@ -1,0 +1,27 @@
+# Decisions and assumptions
+
+Running log. Each entry: what was decided or assumed, why, and whether the client or team still needs to confirm it. Newest phase last.
+
+## Phase 1: Foundation
+
+| # | Decision / assumption | Why | Status |
+| --- | --- | --- | --- |
+| 1.1 | Next.js 16.5 with **Cache Components** (`cacheComponents: true`, the create-next-app default). Content reads use `'use cache'` + `cacheLife('max')` + `cacheTag`. | Current stable; tag-based caching is exactly what the spec's webhook revalidation needs. | Done |
+| 1.2 | Storyblok **React SDK v8** (`@storyblok/react`) for rendering plus **`@storyblok/api-client`** for fetching. Live preview uses `StoryblokPreview` from `@storyblok/react/rsc` with a Server Action. | v8 split rendering from fetching; this is the SDK's documented RSC setup. | Done |
+| 1.3 | The API client's own cache is disabled (network-only strategy, `cv: manual`); Next.js is the only cache. | Two caches would let a stale client copy survive a webhook revalidation. | Done |
+| 1.4 | Draft Mode is entered through `/api/draft`. Storyblok's preview URL is `https://<host>/api/draft?slug=`. The handler verifies the Visual Editor's signed `_storyblok_tk` parameters (sha1 of space id, preview token, timestamp; 1 hour max age), or a shared `STORYBLOK_PREVIEW_SECRET` for manual links. | No shared secret in the Storyblok UI; links expire. | Done |
+| 1.5 | The Draft Mode cookie is re-set as `SameSite=None; Secure; Partitioned`. | The Visual Editor is a cross-site iframe; Next.js uses `SameSite=Lax` in development, which the iframe wouldn't send. `Partitioned` (CHIPS) keeps it working where third-party cookies are blocked. | Verify in Phase 1 review |
+| 1.6 | Webhook revalidation uses `revalidateTag(tag, { expire: 0 })`, not the stale-while-revalidate `'max'` profile. | The spec asks for edits to go live within seconds; with `'max'` the first visitor after a publish still sees the old version. Low traffic makes the cost negligible. | Revisit in Phase 6 |
+| 1.7 | Cache tags: `sb` (all), `sb:lists` (listings), `sb:story:<full_slug>`, `sb:id:<id>`, `sb:type:<component>`, plus reserved `sb:term:<vocabulary>:<term>` for Phase 3 feeds. Every publish revalidates the story's slug and id tags plus `sb:lists`. | Lets feeds and listings refresh on any publish without a rebuild. | Done |
+| 1.8 | Stories under `heroes/` and `settings/` are never routable as pages (404). | They're referenced by other pages, per the content model. | Done |
+| 1.9 | Phase 1 registers Storyblok's four starter bloks (`page`, `teaser`, `grid`, `feature`) so a new space's demo Home story renders. Unregistered bloks show a notice in preview and render nothing on the live site. | Proves the pipeline before the Phase 2 content model replaces them. | Replaced in Phase 2 |
+| 1.10 | Without Storyblok tokens the site renders a "Storyblok isn't connected" notice instead of failing. | CI builds without secrets, so no tokens are ever stored in GitHub. | Done |
+| 1.11 | Neon tables: `form_submissions` (with consent text and timestamp, CRM status), `redirects` (unique `from_path`), `migration_ledger` (unique WordPress type + id). Driver: Neon serverless over HTTP. | Matches the spec's proposed uses. | **Confirm Neon's role** (open question) |
+| 1.12 | Environments: Vercel Production = `main`; Preview = every PR, with a Neon branch per preview via the Neon–Vercel integration; **Staging** = a long-lived `staging` branch with its own Vercel domain and Storyblok staging space. | Matches the spec's four environments with standard Vercel features. | **Confirm** |
+| 1.13 | Two Storyblok spaces, staging and production, each with its own tokens. Vercel Production uses the production space; Preview and staging use the staging space. | Spec requirement; schema is pushed to both from the repo (Phase 2). | Needs Storyblok plan that allows 2 spaces |
+| 1.14 | Design tokens live in `src/styles/tokens.css` as CSS custom properties, using the design-system values (navy #004260 etc.), not the homepage draft's sampled colors. | Spec: one token per color; draft colors await client confirmation. | **Confirm navy and card colors** (open question) |
+| 1.15 | Fonts: Cormorant Garamond 400 and Roboto 300/400/500 via `next/font/google` (self-hosted at build). The heading family is one token (`--font-heading`). | Spec default until a licensed Garamond is supplied. | **Confirm typeface** (open question) |
+| 1.16 | The CI contrast check tests an explicit list of **approved** foreground/background token pairs (`scripts/contrast.mts`). Forbidden combinations (gold text, blue text on `surface-2`) aren't listed. | Makes each new color pairing a reviewed decision. With the design-system rose (#A74952), white text measures 5.65:1, but titles-only is kept as the rule until the card color is confirmed. | Done |
+| 1.17 | Only `frame-ancestors 'self' https://app.storyblok.com` plus two basic headers are set now. | Lets the Visual Editor frame the site; the full CSP, HSTS etc. come in Phase 6. | Phase 6 |
+| 1.18 | A missing page returns the not-found page with `noindex`, but HTTP status 200 for slugs not known at build time. This is how Next.js streaming works with Cache Components. | No SEO harm thanks to `noindex`. To be fixed in Phase 6, e.g. 404 from the proxy for slugs not in Storyblok's link list. | Phase 6 |
+| 1.19 | `npm run dev` uses `next dev --experimental-https` (self-signed certificate generated by Next.js). | The Visual Editor requires an HTTPS preview URL. | Done |

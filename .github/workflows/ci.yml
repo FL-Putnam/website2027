@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, types, tests, contrast, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Design token contrast (WCAG 2.2 AA)
+        run: npm run check:contrast
+
+      - name: Database migrations are up to date
+        run: |
+          npx drizzle-kit generate --name ci-check
+          test -z "$(git status --porcelain -- drizzle)" || (git status --porcelain -- drizzle && echo "Schema changed without a migration: run npm run db:generate and commit drizzle/." && exit 1)
+
+      # Builds without Storyblok secrets: the catch-all route falls back to a
+      # setup notice, so CI never needs (or leaks) content tokens.
+      - name: Build
+        run: npm run build

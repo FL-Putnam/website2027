@@ -1,0 +1,84 @@
+/*
+ * Design tokens: the single source of brand values (docs/BUILD-SPEC.md,
+ * "Visual design"). Components use these custom properties only: no raw hex
+ * values or font sizes anywhere else. scripts/check-contrast.mts reads the
+ * color tokens from this file, so keep them as plain hex values.
+ */
+:root {
+  /* Color: brand */
+  --color-brand-navy: #004260;
+  --color-brand-blue: #306e9a;
+
+  /* Color: surfaces and lines */
+  --color-white: #ffffff;
+  --color-surface-1: #eceff2;
+  --color-surface-2: #d2dbe1;
+  --color-border-light: #c0c5c9;
+  --color-border-dark: #4f4f4f;
+
+  /* Color: accents (decorative; gold never for text) */
+  --color-accent-gold: #b9893d;
+  --color-accent-amber: #e0a745;
+  --color-accent-rose: #a74952;
+  --color-accent-green: #56774c;
+
+  /* Color: text */
+  --color-ink-charcoal: #424242;
+
+  /* Semantic roles (map to the palette above) */
+  --color-text: var(--color-brand-navy);
+  --color-text-muted: var(--color-ink-charcoal);
+  --color-link: var(--color-brand-blue);
+  --color-focus: var(--color-brand-blue);
+  --color-page-bg: var(--color-surface-1);
+
+  /* Typography: families are wired to next/font variables in layout.tsx */
+  --font-heading: var(--font-cormorant), "Cormorant Garamond", Garamond, Georgia, serif;
+  --font-body: var(--font-roboto), "Roboto", system-ui, sans-serif;
+
+  --title-1: clamp(3rem, 2.6151rem + 1.7105vw, 3.8125rem);
+  --title-2: clamp(2.5rem, 2.2336rem + 1.1842vw, 3.0625rem);
+  --title-3: clamp(2.0625rem, 1.8849rem + 0.7895vw, 2.4375rem);
+  --title-4: clamp(1.75rem, 1.6612rem + 0.3947vw, 1.9375rem);
+  --title-5: clamp(1.4375rem, 1.3783rem + 0.2632vw, 1.5625rem);
+  --title-6: clamp(1.1875rem, 1.1579rem + 0.1316vw, 1.25rem);
+  --sub-title: 0.875rem;
+  --body-l: 1.125rem;
+  --body-m: 1rem;
+  --body-s: 0.875rem;
+  --button-s: 0.8125rem; /* 13px */
+  --button-m: 0.9375rem; /* 15px */
+  --button-l: 1.0625rem; /* 17px */
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --line-height-body: 1.6;
+  --line-height-heading: 1.15;
+  --tracking-overline: 0.16em;
+
+  /* Spacing: 8px base unit */
+  --space-unit: 8px;
+  --space-1: calc(var(--space-unit) * 1);
+  --space-2: calc(var(--space-unit) * 2);
+  --space-3: calc(var(--space-unit) * 3);
+  --space-4: calc(var(--space-unit) * 4);
+  --space-6: calc(var(--space-unit) * 6);
+  --space-8: calc(var(--space-unit) * 8);
+  --space-12: calc(var(--space-unit) * 12);
+
+  /* Layout */
+  --container-max: 1280px;
+  --container-pad: var(--space-3);
+
+  /* Radius */
+  --radius-button: 8px;
+  --radius-card: 8px;
+  --radius-tag: 999px;
+  --radius-none: 0;
+
+  /* Lines and elevation */
+  --border-width: 1px;
+  --focus-ring-width: 3px;
+  --shadow-soft: 0 1px 3px rgb(0 66 96 / 0.08);
+}
