@@ -447,6 +447,21 @@
   }
 }
 
+.hero__visual {
+  margin-top: var(--space-4);
+}
+
+/* Split with image: the picture fills its column, bleeding to the right edge on desktop. */
+.hero__visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 960px) {
+  .hero__visual { margin-top: 0; }
+}
+
 .hero__collage {
   position: relative;
   min-height: 420px;
