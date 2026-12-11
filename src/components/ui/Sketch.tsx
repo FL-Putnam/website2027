@@ -8,9 +8,9 @@ import {
 
 /**
  * A brand background sketch: decorative only (aria-hidden). The artwork is a
- * CSS mask over a color token, so line color follows the surface. The SVG
- * files arrive in Phase 4 (public/sketches/<name>.svg); until then the element
- * is laid out but draws nothing.
+ * CSS mask over a color token, so line color follows the surface. The
+ * images are in public/sketches (see components.css); a sketch without artwork
+ * (Circle, not supplied yet) is laid out but draws nothing.
  */
 export default function Sketch({
   name,

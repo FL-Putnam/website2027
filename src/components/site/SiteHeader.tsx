@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { storyblokEditable, type BlockContent } from "@storyblok/react";
 import EmptyState from "@/components/bloks/EmptyState";
@@ -53,7 +54,8 @@ export default function SiteHeader({
           {hasAsset(content?.logo) ? (
             <SbImage asset={{ ...content.logo, alt: siteName }} sizes="200px" priority />
           ) : (
-            <span className="site-header__wordmark">{siteName}</span>
+            // Official logo from the repo (docs/reference/logos) until one is set in Site settings.
+            <Image src="/brand/flp-logo.svg" alt={siteName} width={243} height={36} unoptimized priority />
           )}
         </Link>
         {content ? (

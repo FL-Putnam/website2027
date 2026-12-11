@@ -508,7 +508,7 @@ export const siteSettings = defineBlock({
     defineField("logo", {
       type: "asset",
       display_name: "Logo (SVG)",
-      description: "The official logo. Until it's added, the site name is shown as text.",
+      description: "Leave blank to use the official logo built into the site. Set this only to replace it.",
       filetypes: ["images"],
     }),
     defineField("header_nav", {
