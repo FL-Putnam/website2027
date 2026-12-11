@@ -166,6 +166,11 @@
   height: auto;
 }
 
+/* Desktop: 20% larger. */
+@media (min-width: 960px) {
+  .site-header__logo { max-width: 292px; }
+}
+
 .site-nav__toggle {
   display: none;
   font: inherit;
@@ -673,6 +678,9 @@
 
 .audience-card__sketch {
   top: 50% !important;
+  /* White lines on every card color, drawn 50% larger (cropped by the card). */
+  color: var(--color-white);
+  scale: 1.5;
 }
 
 /* Statistics -------------------------------------------------------------- */
