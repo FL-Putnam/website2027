@@ -30,7 +30,7 @@ Without Storyblok tokens the site runs and shows a "Storyblok isn't connected" n
 | `npm test` | Unit tests (Vitest) |
 | `npm run check:contrast` | WCAG 2.2 AA contrast check over design-token pairs |
 | `npm run db:generate` | Generate a SQL migration from `src/db/schema.ts` |
-| `npm run db:migrate` | Apply migrations to `DATABASE_URL_UNPOOLED` |
+| `npm run db:migrate` | Apply migrations to `DATABASE_URL_UNPOOLED` (Vercel does this automatically before each build) |
 | `npm run ci` | Everything CI runs, locally |
 
 ## How content gets to the page

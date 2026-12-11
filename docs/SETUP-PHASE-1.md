@@ -41,4 +41,4 @@ GitHub Actions needs **no** secrets: CI builds without them.
 3. In Storyblok, open the Home story. The page loads in the editor with a "Preview" banner; type in a teaser headline and see it change before saving.
 4. Push a branch and open a PR: CI runs; Vercel posts a preview URL. Set that URL as a Visual Editor preview environment and repeat step 3.
 5. Publish the story and reload the public (non-preview) URL: the change shows on the next request.
-6. Database: `npm run db:migrate` applies `drizzle/0000_init.sql` to the Neon branch.
+6. Database: every Vercel build applies `drizzle/0000_init.sql` (and later migrations) automatically; locally, `npm run db:migrate` does the same against `.env.local`.
