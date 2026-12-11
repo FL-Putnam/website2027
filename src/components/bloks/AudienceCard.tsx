@@ -39,7 +39,7 @@ export default function AudienceCard({
       {content.card_image ? (
         <SbImage asset={content.card_image} fill sizes="(min-width: 1200px) 20vw, 50vw" decorative className="audience-card__image" />
       ) : (
-        <Sketch name={content.card_sketch} position="full" opacity="20" className="audience-card__sketch" />
+        <Sketch name={content.card_sketch} position="full" className="audience-card__sketch" />
       )}
     </Link>
   );
