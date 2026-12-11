@@ -9,8 +9,7 @@ import {
 /**
  * A brand background sketch: decorative only (aria-hidden). The artwork is a
  * CSS mask over a color token, so line color follows the surface. The
- * images are in public/sketches (see components.css); a sketch without artwork
- * (Circle, not supplied yet) is laid out but draws nothing.
+ * images are in public/sketches (see components.css).
  */
 export default function Sketch({
   name,

@@ -477,9 +477,10 @@
 }
 
 /* Each artwork sets its image and turns on the fill. Files: public/sketches,
-   made from docs/reference/sketches (alpha only, so the lines take the text color).
-   A sketch without artwork (Circle, not supplied yet) draws nothing: a mask of
-   none would paint a solid block. */
+   made from docs/reference/sketches (alpha only, so the lines take the text color;
+   Circle's alpha comes from line darkness, as its PNG has on/off transparency).
+   A sketch class without an image would draw nothing: a mask of none would
+   paint a solid block, so the fill is only turned on below. */
 .sketch--triangle { --sketch-image: url(/sketches/triangle.webp); }
 .sketch--spiral { --sketch-image: url(/sketches/spiral.webp); }
 .sketch--divergence { --sketch-image: url(/sketches/divergence.webp); }
@@ -487,8 +488,9 @@
 .sketch--connection { --sketch-image: url(/sketches/connection.webp); }
 .sketch--guidance { --sketch-image: url(/sketches/guidance.webp); }
 .sketch--perspective { --sketch-image: url(/sketches/perspective.webp); }
+.sketch--circle { --sketch-image: url(/sketches/circle.webp); }
 .sketch--triangle, .sketch--spiral, .sketch--divergence, .sketch--balance,
-.sketch--connection, .sketch--guidance, .sketch--perspective { background: currentColor; }
+.sketch--connection, .sketch--guidance, .sketch--perspective, .sketch--circle { background: currentColor; }
 
 .sketch--pos-right { top: 0; bottom: 0; right: 0; width: 50%; }
 .sketch--pos-left { top: 0; bottom: 0; left: 0; width: 50%; }
