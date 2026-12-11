@@ -477,8 +477,7 @@
 }
 
 /* Each artwork sets its image and turns on the fill. Files: public/sketches,
-   made from docs/reference/sketches (alpha only, so the lines take the text color;
-   Circle's alpha comes from line darkness, as its PNG has on/off transparency).
+   made from docs/reference/sketches (alpha only, so the lines take the text color).
    A sketch class without an image would draw nothing: a mask of none would
    paint a solid block, so the fill is only turned on below. */
 .sketch--triangle { --sketch-image: url(/sketches/triangle.webp); }
