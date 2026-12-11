@@ -36,6 +36,9 @@ jobs:
       - name: Design token contrast (WCAG 2.2 AA)
         run: npm run check:contrast
 
+      - name: Storyblok schema is valid
+        run: npm run schema:validate
+
       - name: Database migrations are up to date
         run: |
           npx drizzle-kit generate --name ci-check

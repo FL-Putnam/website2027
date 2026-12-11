@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { draftMode } from "next/headers";
 import { StoryblokPreview } from "@storyblok/react/rsc";
 import SetupNotice from "@/components/SetupNotice";
 import { renderStoryContent } from "@/lib/storyblok/actions";
-import { getRoutableSlugs, getStory, RESOLVE_RELATIONS } from "@/lib/storyblok/fetch";
+import { getRoutableSlugs, getSiteSettings, getStory, RESOLVE_RELATIONS } from "@/lib/storyblok/fetch";
 import { isRoutableSlug, segmentsToSlug, slugToSegments } from "@/lib/storyblok/paths";
 import { StoryblokBlock } from "@/lib/storyblok/registry";
+import { storyMetadata } from "@/lib/storyblok/seo";
 
 /**
  * Catch-all route: renders any routable Storyblok story by its full_slug.
  * Published stories are prerendered at build time; stories published later are
  * rendered on first request and cached until the publish webhook revalidates them.
+ *
+ * Heroes and Site settings are never pages on the live site, but in Draft Mode
+ * they open on their own so editors can edit them in the Visual Editor.
  */
 export async function generateStaticParams() {
   const slugs = await getRoutableSlugs();
@@ -20,18 +25,15 @@ export async function generateStaticParams() {
 async function load(params: PageProps<"/[[...slug]]">["params"]) {
   const { slug } = await params;
   const fullSlug = segmentsToSlug(slug);
-  if (!isRoutableSlug(fullSlug)) notFound();
+  if (!isRoutableSlug(fullSlug) && !(await draftMode()).isEnabled) notFound();
   return getStory(fullSlug);
 }
 
 export async function generateMetadata({ params }: PageProps<"/[[...slug]]">): Promise<Metadata> {
   const result = await load(params);
   if (result.status !== "ok") return {};
-  // Phase 2 replaces this with the SEO fields from the content model.
-  return {
-    title: result.story.name,
-    robots: result.draft ? { index: false, follow: false } : undefined,
-  };
+  const settings = await getSiteSettings();
+  return storyMetadata(result.story, settings, result.draft);
 }
 
 export default async function CatchAllPage({ params }: PageProps<"/[[...slug]]">) {
@@ -47,7 +49,7 @@ export default async function CatchAllPage({ params }: PageProps<"/[[...slug]]">
       <StoryblokPreview
         story={story}
         renderContent={renderStoryContent}
-        bridgeOptions={RESOLVE_RELATIONS.length ? { resolveRelations: RESOLVE_RELATIONS } : undefined}
+        bridgeOptions={{ resolveRelations: [...RESOLVE_RELATIONS] }}
       />
     );
   }

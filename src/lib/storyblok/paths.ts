@@ -6,6 +6,9 @@
 /** Storyblok slug of the homepage story. */
 export const HOME_SLUG = "home";
 
+/** Storyblok slug of the single Site settings story. */
+export const SETTINGS_SLUG = "settings/site";
+
 /** Folders whose stories are never pages of their own (rendered inside other pages). */
 export const NON_PAGE_FOLDERS = ["heroes/", "settings/"] as const;
 

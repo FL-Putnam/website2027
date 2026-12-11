@@ -15,6 +15,7 @@ function makeClient(accessToken: string) {
   return createApiClient({
     accessToken,
     region: env.storyblokRegion,
+    ...(env.storyblokApiBaseUrl ? { baseUrl: env.storyblokApiBaseUrl } : {}),
     inlineRelations: true,
     cache: {
       strategy: ({ loadNetwork }) => loadNetwork(),

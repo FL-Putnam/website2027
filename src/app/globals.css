@@ -1,4 +1,5 @@
 @import "../styles/tokens.css";
+@import "../styles/components.css";
 
 /* Base: every value below comes from tokens.css. */
 
@@ -82,7 +83,9 @@ code {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 var(--container-pad);
+  /* Inline only, so component rules can set vertical padding on a container. */
+  padding-left: var(--container-pad);
+  padding-right: var(--container-pad);
 }
 
 .section {

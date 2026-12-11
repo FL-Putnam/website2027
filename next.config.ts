@@ -4,8 +4,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    // Storyblok's asset CDN; its image service handles resizing and formats.
-    remotePatterns: [{ protocol: "https", hostname: "a.storyblok.com" }],
+    // Every image is a Storyblok asset, resized by Storyblok's image service
+    // (see the loader); Vercel's image optimizer isn't used.
+    loader: "custom",
+    loaderFile: "./src/lib/storyblok/image-loader.ts",
   },
   async headers() {
     return [

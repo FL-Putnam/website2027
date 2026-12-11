@@ -30,6 +30,12 @@ export const APPROVED_PAIRS: ContrastPair[] = [
   { foreground: "surface-2", background: "brand-navy", use: "text", note: "Body text on navy" },
   { foreground: "brand-navy", background: "accent-amber", use: "text", note: "Text on amber card" },
   { foreground: "white", background: "accent-rose", use: "large-text", note: "Card titles on rose only" },
+  { foreground: "white", background: "accent-rose", use: "text", note: "Audience card summary on rose (design-system rose only, DECISIONS 2.12)" },
+  { foreground: "ink-charcoal", background: "white", use: "text", note: "Secondary text on white (menus, forms)" },
+  { foreground: "ink-charcoal", background: "surface-2", use: "text", note: "Secondary text on alternate sections" },
+  { foreground: "surface-1", background: "brand-blue", use: "text", note: "Disclosures on blue sections" },
+  { foreground: "white", background: "brand-navy", use: "ui", note: "Focus ring on navy sections" },
+  { foreground: "white", background: "brand-blue", use: "ui", note: "Focus ring on blue sections" },
   { foreground: "brand-blue", background: "surface-1", use: "ui", note: "Focus ring" },
   { foreground: "brand-blue", background: "surface-2", use: "ui", note: "Focus ring on alternate sections" },
 ];
