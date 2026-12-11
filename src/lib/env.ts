@@ -31,6 +31,11 @@ export const env = {
   /** Secret Storyblok signs webhook bodies with. */
   webhookSecret: optional("STORYBLOK_WEBHOOK_SECRET"),
   databaseUrl: optional("DATABASE_URL"),
+  /**
+   * Tests only: points the Content Delivery API client at a mock server
+   * (scripts/mock-storyblok.mjs). Never set on Vercel.
+   */
+  storyblokApiBaseUrl: optional("STORYBLOK_API_BASE_URL"),
 } as const;
 
 export function isStoryblokConfigured(): boolean {

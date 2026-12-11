@@ -16,7 +16,11 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node scripts/migrate.mjs",
     "db:studio": "drizzle-kit studio",
-    "ci": "npm run lint && npm run typecheck && npm run test && npm run check:contrast && npm run build"
+    "schema:validate": "storyblok schema validate storyblok/schema.ts --no-log-file-enabled --no-report-enabled",
+    "schema:diff": "storyblok schema diff --from $STORYBLOK_SPACE_ID --to storyblok/schema.ts",
+    "schema:push": "storyblok schema push storyblok/schema.ts --space $STORYBLOK_SPACE_ID",
+    "storyblok:seed-terms": "node scripts/storyblok-seed-terms.mts",
+    "ci": "npm run lint && npm run typecheck && npm run test && npm run check:contrast && npm run schema:validate && npm run build"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
@@ -29,12 +33,14 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@storyblok/schema": "^1.0.0",
     "@types/node": "^22.20.8",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "storyblok": "^4.31.1",
     "typescript": "^5",
     "vitest": "^5.1.2"
   },

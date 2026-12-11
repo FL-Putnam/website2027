@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Roboto } from "next/font/google";
 import { Suspense } from "react";
 import PreviewBanner from "@/components/PreviewBanner";
+import SiteChrome from "@/components/site/SiteChrome";
+import SkipLink from "@/components/site/SkipLink";
+import { getSiteSettings } from "@/lib/storyblok/fetch";
 import "./globals.css";
 
 /*
@@ -23,22 +26,34 @@ const roboto = Roboto({
   display: "swap",
 });
 
-// Phase 2 moves site name and default SEO into the Site settings story.
-export const metadata: Metadata = {
-  title: { default: "F.L.Putnam", template: "%s | F.L.Putnam" },
-};
+/** Site name (title suffix) and default description come from Site settings. */
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  const content = (settings?.content ?? {}) as { site_name?: string; default_meta_description?: string };
+  const siteName = content.site_name?.trim() || "F.L.Putnam";
+  return {
+    title: { default: siteName, template: `%s | ${siteName}` },
+    description: content.default_meta_description || undefined,
+  };
+}
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${cormorant.variable} ${roboto.variable}`}>
       <body>
-        <a className="skip-link" href="#main">
-          Skip to main content
-        </a>
+        <Suspense fallback={null}>
+          <SkipLink />
+        </Suspense>
         <Suspense fallback={null}>
           <PreviewBanner />
         </Suspense>
+        <Suspense fallback={<div className="site-header site-header--placeholder" />}>
+          <SiteChrome part="header" />
+        </Suspense>
         <main id="main">{children}</main>
+        <Suspense fallback={null}>
+          <SiteChrome part="footer" />
+        </Suspense>
       </body>
     </html>
   );
