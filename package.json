@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
-    "@storyblok/api-client": "^1.0.0",
+    "@storyblok/api-client": "^1.1.0",
     "@storyblok/react": "^8.1.1",
     "drizzle-orm": "^0.45.4",
     "next": "16.5.1",
@@ -33,7 +33,7 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
-    "@storyblok/schema": "^1.0.0",
+    "@storyblok/schema": "^1.2.0",
     "@types/node": "^22.20.8",
     "@types/react": "^19",
     "@types/react-dom": "^19",
